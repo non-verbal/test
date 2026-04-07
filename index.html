@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ren Takahashi | Freelance Video Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Noto+Sans+JP:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg-main: #0c0c0c;
+            --color-bg-sub: #141414;
+            --color-bg-light: #f5f0e8;
+            --color-text-dark: #ede8df;
+            --color-text-light: #1a1a1a;
+            --color-text-sub: #6b6560;
+            --color-accent: #00df81;
+            --color-accent-sub: #00b894;
+            --font-sans: "Inter", "Noto Sans JP", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-bg-main);
+            color: var(--color-text-dark);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1, h2, h3, .font-en {
+            font-family: "Inter", sans-serif;
+        }
+
+        :lang(ja), .font-jp {
+            font-family: "Noto Sans JP", sans-serif;
+            font-feature-settings: "palt";
+            letter-spacing: 0.06em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            transition: all 0.5s ease;
+            padding: 2rem 0;
+        }
+
+        nav.scrolled {
+            background: rgba(12, 12, 12, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: var(--color-text-dark);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: var(--color-text-sub);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--color-text-dark);
+            cursor: pointer;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: var(--color-bg-main);
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--color-text-dark);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particle-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-sub);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-title .accent {
+            color: var(--color-accent);
+        }
+
+        .hero-copy {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-copy {
+                font-size: 2rem;
+            }
+        }
+
+        .btn-works {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(237, 232, 223, 0.2);
+            color: var(--color-text-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .btn-works:hover {
+            background: var(--color-text-dark);
+            color: var(--color-bg-main);
+        }
+
+        .btn-works svg {
+            transition: transform 0.3s;
+        }
+
+        .btn-works:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 0;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4rem;
+        }
+
+        /* Works */
+        .works-section {
+            background-color: var(--color-bg-sub);
+            overflow: hidden;
+        }
+
+        .works-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 5vw;
+            gap: 0;
+            cursor: grab;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .works-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .works-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .film-strip {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+
+        .perforation {
+            width: 1rem;
+            height: 1.5rem;
+            background: var(--color-bg-main);
+            border: 1px solid #1a1a1a;
+            border-radius: 2px;
+        }
+
+        .work-item {
+            width: 80vw;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .work-item {
+                width: 60vw;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .work-item {
+                width: 50vw;
+            }
+        }
+
+        .work-thumb {
+            aspect-ratio: 2.35 / 1;
+            background: #000;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .work-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .work-item:hover .work-thumb img {
+            transform: scale(1.05);
+        }
+
+        .work-thumb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--color-accent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .work-item:hover .work-thumb::after {
+            opacity: 0.1;
+        }
+
+        .work-info {
+            margin-top: 1.5rem;
+        }
+
+        .work-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .work-info p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-sub);
+            margin-top: 0.5rem;
+        }
+
+        /* About */
+        .about-section {
+            background-color: var(--color-bg-light);
+            color: var(--color-text-light);
+            position: relative;
+        }
+
+        .about-bg-text {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            font-size: clamp(15rem, 40vw, 30rem);
+            font-weight: 800;
+            opacity: 0.06;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        .about-label {
+            font-size: 0.875rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-accent);
+            margin-bottom: 2rem;
+        }
+
+        .about-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 4rem;
+            max-width: 600px;
+        }
+
+        .history {
+            border-top: 1px solid rgba(26, 26, 26, 0.1);
+            padding-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .history-item {
+            display: flex;
+            gap: 2rem;
+            align-items: baseline;
+        }
+
+        .history-year {
+            font-weight: 700;
+            color: var(--color-accent);
+            width: 4rem;
+        }
+
+        /* Skills */
+        .skills-section {
+            background-color: var(--color-bg-sub);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .skills-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .skill-card {
+            padding: 2rem;
+            border: 1px solid rgba(237, 232, 223, 0.05);
+            transition: all 0.5s;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(0, 223, 129, 0.3);
+        }
+
+        .skill-icon {
+            color: var(--color-accent);
+            margin-bottom: 2rem;
+            transition: filter 0.5s;
+        }
+
+        .skill-card:hover .skill-icon {
+            filter: drop-shadow(0 0 10px rgba(0, 223, 129, 0.5));
+        }
+
+        .skill-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card .en {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card .tools {
+            font-size: 0.875rem;
+            color: var(--color-text-sub);
+        }
+
+        /* Contact */
+        .contact-section {
+            text-align: center;
+            padding: 12rem 0;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            margin-bottom: 4rem;
+        }
+
+        .contact-title span {
+            display: block;
+        }
+
+        .contact-title .accent {
+            color: var(--color-accent);
+        }
+
+        .contact-email {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--color-accent);
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 6rem;
+        }
+
+        .contact-email::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.5s;
+        }
+
+        .contact-email:hover::after {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .social-links a {
+            color: var(--color-text-sub);
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(0, 223, 129, 0.2);
+            text-align: center;
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-text-sub);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Utility */
+        .selection-accent::selection {
+            background: var(--color-accent);
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="selection-accent">
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">REN TAKAHASHI</a>
+            <div class="nav-links">
+                <a href="#works">Works</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="menu-toggle" id="menu-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="container hero-content">
+            <p class="hero-label stagger-reveal">Freelance Video Creator — Based in Tokyo</p>
+            <h1 class="hero-title">
+                <span class="accent stagger-reveal">Ren</span>
+                <span class="stagger-reveal">Takahashi</span>
+            </h1>
+            <p class="hero-copy font-jp stagger-reveal">映像で、動機をつくる。</p>
+            <a href="#works" class="btn-works stagger-reveal">
+                Works 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Works -->
+    <section id="works" class="works-section">
+        <div class="container">
+            <h2 class="section-title reveal">Works</h2>
+        </div>
+        <div class="works-container" id="works-container">
+            <div class="works-wrapper">
+                <!-- Item 1 -->
+                <div class="film-strip">
+                    <div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div>
+                </div>
+                <div class="work-item reveal">
+                    <div class="work-thumb">
+                        <img src="https://picsum.photos/seed/brand/1200/510" alt="Brand Story" referrerPolicy="no-referrer">
+                    </div>
+                    <div class="work-info">
+                        <h3>Brand Story</h3>
+                        <p>Corporate Film</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="film-strip">
+                    <div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div>
+                </div>
+                <div class="work-item reveal">
+                    <div class="work-thumb">
+                        <img src="https://picsum.photos/seed/product/1200/510" alt="Product Launch" referrerPolicy="no-referrer">
+                    </div>
+                    <div class="work-info">
+                        <h3>Product Launch</h3>
+                        <p>Commercial</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="film-strip">
+                    <div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div>
+                </div>
+                <div class="work-item reveal">
+                    <div class="work-thumb">
+                        <img src="https://picsum.photos/seed/music/1200/510" alt="Music Video" referrerPolicy="no-referrer">
+                    </div>
+                    <div class="work-info">
+                        <h3>Music Video</h3>
+                        <p>Music Video</p>
+                    </div>
+                </div>
+                <div class="film-strip">
+                    <div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div><div class="perforation"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about-section">
+        <div class="about-bg-text">R</div>
+        <div class="container">
+            <div class="about-content">
+                <div class="md-spacer"></div>
+                <div>
+                    <p class="about-label reveal">About</p>
+                    <h2 class="about-title font-jp reveal">映像で、ブランドを動かす人</h2>
+                    <p class="about-text font-jp reveal">
+                        映像ディレクターとして企業VP、MV、広告映像を中心に活動。撮影から編集・カラーグレーディングまでワンストップで対応します。
+                    </p>
+                    <div class="history">
+                        <div class="history-item reveal">
+                            <span class="history-year">2018</span>
+                            <span class="font-jp">— キャリアスタート</span>
+                        </div>
+                        <div class="history-item reveal">
+                            <span class="history-year">2021</span>
+                            <span class="font-jp">— フリーランス独立</span>
+                        </div>
+                        <div class="history-item reveal">
+                            <span class="history-year">2024</span>
+                            <span class="font-jp">— 年間50+本制作</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title reveal">Skills</h2>
+            <div class="skills-grid">
+                <!-- Skill 1 -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+                    </div>
+                    <h3 class="font-jp">映像編集</h3>
+                    <p class="en">Video Editing</p>
+                    <p class="tools">Premiere Pro・DaVinci Resolve</p>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                    </div>
+                    <h3 class="font-jp">モーショングラフィックス</h3>
+                    <p class="en">Motion Graphics</p>
+                    <p class="tools">After Effects・Fusion</p>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    </div>
+                    <h3 class="font-jp">撮影</h3>
+                    <p class="en">Cinematography</p>
+                    <p class="tools">Sony FX3・Blackmagic</p>
+                </div>
+                <!-- Skill 4 -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3 class="font-jp">カラーグレーディング</h3>
+                    <p class="en">Color Grading</p>
+                    <p class="tools">DaVinci Resolve</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="contact-title reveal">
+                <span>Let's Work</span>
+                <span class="accent">Together</span>
+            </h2>
+            <p class="font-jp reveal" style="color: var(--color-text-sub); margin-bottom: 2rem;">プロジェクトのご相談、お気軽にどうぞ。</p>
+            <a href="mailto:hello@rentakahashi.com" class="contact-email reveal">hello@rentakahashi.com</a>
+            
+            <div class="social-links reveal">
+                <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="copyright">&copy; 2026 Ren Takahashi</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const isOpen = mobileMenu.classList.contains('open');
+            menuBtn.innerHTML = isOpen 
+                ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
+                : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+            });
+        });
+
+        // Particle Animation
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: -1000, y: -1000 };
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const count = 25;
+            const colors = ['#00df81', '#00b894'];
+            
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    r: 1 + Math.random() * 1.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    opacity: 0.3 + Math.random() * 0.2
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((p, i) => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Mouse attraction
+                const dx = mouse.x - p.x;
+                const dy = mouse.y - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 300) {
+                    p.x += dx * 0.005;
+                    p.y += dy * 0.005;
+                }
+
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+
+                // Draw connections
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx2 = p.x - p2.x;
+                    const dy2 = p.y - p2.y;
+                    const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+                    if (dist2 < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = '#00df81';
+                        ctx.globalAlpha = 0.12 * (1 - dist2 / 150);
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.opacity;
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
+
+        // Stagger Hero Entrance
+        const heroElements = document.querySelectorAll('.stagger-reveal');
+        heroElements.forEach((el, i) => {
+            setTimeout(() => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+                el.style.transition = 'all 0.8s ease-out';
+            }, 200 + i * 200);
+        });
+
+        // Reveal on Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Horizontal Scroll for Works
+        const worksContainer = document.getElementById('works-container');
+        worksContainer.addEventListener('wheel', (e) => {
+            if (e.deltaY !== 0) {
+                e.preventDefault();
+                worksContainer.scrollLeft += e.deltaY;
+            }
+        }, { passive: false });
+
+        // Drag to scroll
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        worksContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - worksContainer.offsetLeft;
+            scrollLeft = worksContainer.scrollLeft;
+        });
+        worksContainer.addEventListener('mouseleave', () => isDown = false);
+        worksContainer.addEventListener('mouseup', () => isDown = false);
+        worksContainer.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - worksContainer.offsetLeft;
+            const walk = (x - startX) * 2;
+            worksContainer.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body>
+</html>
